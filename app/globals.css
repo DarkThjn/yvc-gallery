@@ -130,6 +130,197 @@
     isolation: isolate;
   }
 
+  .birthday-popup-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+    overflow-y: auto;
+    background: rgba(85, 49, 59, 0.2);
+    backdrop-filter: blur(14px) saturate(120%);
+  }
+
+  .birthday-popup-card {
+    position: relative;
+    width: min(100%, 720px);
+    overflow: hidden;
+    border: 1px solid rgba(242, 182, 199, 0.82);
+    border-radius: 28px;
+    background:
+      radial-gradient(circle at 50% -12%, rgba(255, 222, 171, 0.48), transparent 36%),
+      radial-gradient(circle at 0% 100%, rgba(217, 111, 142, 0.18), transparent 38%),
+      linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 240, 245, 0.78));
+    box-shadow: 0 28px 100px rgba(184, 95, 106, 0.24), 0 0 0 8px rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(22px) saturate(125%);
+    animation: birthday-popup-in 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .birthday-popup-content {
+    position: relative;
+    z-index: 2;
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+  }
+
+  .birthday-popup-kicker {
+    color: #b85f6a;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .birthday-popup-cake {
+    margin: 0.55rem 0 0;
+    font-size: 2.6rem;
+    filter: drop-shadow(0 8px 14px rgba(255, 222, 171, 0.28));
+  }
+
+  .birthday-popup-title {
+    margin-top: 0.2rem;
+    color: #55313b;
+    font-size: clamp(2.1rem, 6vw, 3.7rem);
+    line-height: 1.05;
+    text-shadow: 0 5px 22px rgba(255, 222, 171, 0.2);
+  }
+
+  .birthday-popup-subtitle,
+  .birthday-popup-message {
+    margin: 0.85rem auto 0;
+    max-width: 34rem;
+    color: #8d6670;
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .birthday-popup-portrait-wrap {
+    width: 10rem;
+    height: 10rem;
+    margin: 1.35rem auto 0;
+    padding: 0.45rem;
+    border: 1px solid rgba(242, 182, 199, 0.88);
+    border-radius: 999px;
+    background: linear-gradient(145deg, rgba(255, 222, 171, 0.96), rgba(242, 182, 199, 0.9));
+    box-shadow: 0 0 0 7px rgba(242, 182, 199, 0.18), 0 16px 36px rgba(184, 95, 106, 0.2);
+  }
+
+  .birthday-popup-portrait {
+    position: relative;
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    overflow: hidden;
+    border: 4px solid rgba(255, 255, 255, 0.92);
+    border-radius: 999px;
+    background: rgba(255, 240, 245, 0.7);
+    color: #b85f6a;
+    font-family: var(--font-fraunces);
+    font-size: 4rem;
+  }
+
+  .birthday-popup-name {
+    margin-top: 0.9rem;
+    color: #55313b;
+    font-family: var(--font-fraunces);
+    font-size: 1.6rem;
+  }
+
+  .birthday-popup-role,
+  .birthday-popup-others,
+  .birthday-popup-hint {
+    margin-top: 0.25rem;
+    color: #b85f6a;
+    font-size: 0.78rem;
+  }
+
+  .birthday-popup-others {
+    color: #8d6670;
+  }
+
+  .birthday-popup-music {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-width: 12rem;
+    margin-top: 1.35rem;
+    padding: 0.75rem 1.15rem;
+    border: 1px solid rgba(184, 95, 106, 0.5);
+    border-radius: 999px;
+    background: rgba(242, 182, 199, 0.2);
+    color: #55313b;
+    font-size: 0.84rem;
+    font-weight: 600;
+    transition: background 180ms ease, transform 180ms ease;
+  }
+
+  .birthday-popup-music:hover {
+    background: rgba(242, 182, 199, 0.36);
+    transform: translateY(-2px);
+  }
+
+  .birthday-popup-music span {
+    color: #b85f6a;
+    font-size: 1.1rem;
+  }
+
+  .birthday-popup-close {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.85rem;
+    z-index: 3;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid rgba(184, 95, 106, 0.28);
+    border-radius: 999px;
+    color: rgba(85, 49, 59, 0.7);
+    font-size: 1.45rem;
+    line-height: 1;
+    transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+  }
+
+  .birthday-popup-close:hover {
+    border-color: rgba(184, 95, 106, 0.62);
+    background: rgba(242, 182, 199, 0.2);
+    color: #b85f6a;
+  }
+
+  .birthday-popup-confetti {
+    position: absolute;
+    z-index: 1;
+    width: 0.5rem;
+    height: 1.5rem;
+    border-radius: 999px;
+    background: #ffdeab;
+    opacity: 0.82;
+    transform: rotate(28deg);
+  }
+
+  .birthday-popup-confetti--one { top: 12%; left: 12%; background: #f2b6c7; }
+  .birthday-popup-confetti--two { top: 27%; right: 12%; height: 1rem; background: #ffdeab; transform: rotate(-42deg); }
+  .birthday-popup-confetti--three { bottom: 16%; left: 8%; height: 0.85rem; background: #d96f8e; transform: rotate(-22deg); }
+  .birthday-popup-confetti--four { right: 8%; bottom: 21%; background: #f2b6c7; transform: rotate(50deg); }
+
+  @media (max-width: 480px) {
+    .birthday-popup-content {
+      padding: 2.25rem 1.15rem 1.5rem;
+    }
+
+    .birthday-popup-portrait-wrap {
+      width: 8.5rem;
+      height: 8.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .birthday-popup-card {
+      animation: none;
+    }
+  }
+
   .birthday-glow-frame .frame {
     position: relative;
     z-index: 2;

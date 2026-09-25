@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import BirthdayGlowFrame from "./BirthdayGlowFrame";
+import BirthdayPopup from "./BirthdayPopup";
 
 const MONTH_LABELS = [
   "", "Một", "Hai", "Ba", "Tư", "Năm", "Sáu",
@@ -19,6 +20,7 @@ export default function BirthdayBanner({ data, todayEvents = [] }) {
           members={hasTodayBirthdays ? members : []}
           events={todayEvents}
         />
+        {hasTodayBirthdays && <BirthdayPopup members={members} />}
         {!hasTodayBirthdays && data?.mode === "month" && members.length > 0 && (
           <MonthWall members={members} monthLabel={data.monthLabel} />
         )}
@@ -42,7 +44,7 @@ function TodaySpotlight({ members, events = [] }) {
     : "Sự kiện diễn ra hôm nay";
 
   return (
-    <section className="relative overflow-hidden border-y border-gold/25 bg-gradient-to-b from-surface via-ink to-ink">
+      <section className="relative overflow-hidden border-y border-gold/25 bg-gradient-to-b from-surface via-ink to-ink">
       {/* vệt ánh sáng spotlight */}
       <div
         className="absolute inset-0 opacity-70 pointer-events-none"
@@ -53,7 +55,7 @@ function TodaySpotlight({ members, events = [] }) {
       />
       <div className="relative max-w-6xl mx-auto px-5 py-14 text-center">
         <p className="plaque-label mb-4">Đang trưng bày hôm nay</p>
-        <h1 className="text-3xl md:text-4xl mb-10">{heading}</h1>
+        <h2 className="text-3xl md:text-4xl mb-10">{heading}</h2>
 
         {hasBirthdays && (
           <div
