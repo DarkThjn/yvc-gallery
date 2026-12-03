@@ -18,7 +18,7 @@ export default function ChristmasGreeting() {
       <ChristmasTree />
       <p className="xmas-greeting-kicker">Mùa Giáng sinh {today.year}</p>
       <p className="xmas-greeting-title">
-        Giáng sinh an lành từ <span className="italic">gia đình YVC</span>
+        Giáng sinh an lành từ <span className="italic whitespace-nowrap">gia đình YVC</span>
       </p>
       <p className="xmas-greeting-note">{countdownLabel(today)}</p>
     </div>

@@ -608,6 +608,19 @@ html[data-season="christmas"] .xmas-only {
   display: inline;
 }
 
+/* mobile: lời chúc ở footer xuống dòng riêng cho gọn */
+html[data-season="christmas"] .xmas-footer-note {
+  display: block;
+  margin-top: 0.35rem;
+}
+
+@media (min-width: 1024px) {
+  html[data-season="christmas"] .xmas-footer-note {
+    display: inline;
+    margin: 0 0 0 0.5rem;
+  }
+}
+
 /* Dây đèn dưới navbar */
 html[data-season="christmas"] .xmas-lights {
   position: absolute;
@@ -701,14 +714,15 @@ html[data-season="christmas"] .xmas-lights {
 
 .xmas-snow-toggle {
   position: fixed;
-  right: 1rem;
-  bottom: 1rem;
+  right: calc(0.85rem + env(safe-area-inset-right));
+  bottom: calc(0.85rem + env(safe-area-inset-bottom));
   z-index: 35;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  -webkit-tap-highlight-color: transparent;
   border: 1px solid rgba(47, 107, 85, 0.35);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.88);
@@ -862,6 +876,8 @@ html[data-season="christmas"] a.frame:hover {
 /* Viền kẹo gậy trên footer */
 html[data-season="christmas"] .site-footer {
   position: relative;
+  /* chừa chỗ cho nút ❄ để không che link cuối trang */
+  padding-bottom: 3.75rem;
 }
 
 html[data-season="christmas"] .site-footer::before {
@@ -878,6 +894,32 @@ html[data-season="christmas"] .site-footer::before {
     var(--xmas-green) 20px 30px,
     #fff 30px 40px
   );
+}
+
+/* Thiệp chúc gọn hơn trên điện thoại */
+@media (max-width: 639px) {
+  .xmas-greeting {
+    margin-top: 1.5rem;
+    padding: 1.15rem 1rem 1rem;
+    border-radius: 16px;
+  }
+
+  .xmas-greeting-tree {
+    width: 44px;
+    height: 50px;
+  }
+
+  .xmas-greeting-title {
+    font-size: 1.2rem;
+  }
+
+  .xmas-greeting-note {
+    font-size: 0.82rem;
+  }
+
+  .xmas-bulb {
+    width: 46px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
