@@ -5,8 +5,9 @@ import { siteConfig } from "@/lib/siteConfig";
 export const metadata = {
   title: "Thành viên",
   description: `Danh sách thành viên hiện tại và cựu thành viên của ${siteConfig.fullName}.`,
+  alternates: { canonical: "/members" },
 };
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export default async function MembersPage() {
   const members = await prisma.member.findMany({

@@ -3,6 +3,7 @@ import { siteConfig } from "@/lib/siteConfig";
 export const metadata = {
   title: "Liên hệ",
   description: `Kết nối với ${siteConfig.fullName}.`,
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

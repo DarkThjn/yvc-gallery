@@ -3,7 +3,10 @@ import AdminSessionProvider from "@/components/AdminSessionProvider";
 import AdminNav from "@/components/AdminNav";
 import { authOptions } from "@/lib/auth";
 
-export const metadata = { title: "Quản trị" };
+export const metadata = {
+  title: "Quản trị",
+  robots: { index: false, follow: false },
+};
 
 export default async function AdminLayout({ children }) {
   const session = await getServerSession(authOptions);

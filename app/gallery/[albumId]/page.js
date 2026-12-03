@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import AlbumGalleryLightbox from "@/components/AlbumGalleryLightbox";
 import { absoluteUrl, siteConfig } from "@/lib/siteConfig";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export async function generateMetadata({ params }) {
   const album = await prisma.album.findUnique({

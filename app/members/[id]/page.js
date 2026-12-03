@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { absoluteUrl, siteConfig } from "@/lib/siteConfig";
 import { getSocialPlatformLabel, normalizeFacebookUrl } from "@/lib/urls";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export async function generateMetadata({ params }) {
   const member = await prisma.member.findUnique({ where: { id: params.id } });
@@ -14,11 +14,15 @@ export async function generateMetadata({ params }) {
   const description =
     member.bio?.slice(0, 150) || `Hồ sơ thành viên của ${siteConfig.fullName}.`;
   const imageUrl = member.photoUrl || absoluteUrl("/og.png");
+  const hasIndexableBio = (member.bio?.trim().length || 0) >= 80;
 
   return {
     title,
     description,
     alternates: { canonical: `/members/${member.id}` },
+    robots: hasIndexableBio
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
     openGraph: {
       title: `${title} | ${siteConfig.name}`,
       description,

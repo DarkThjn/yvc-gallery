@@ -4,6 +4,7 @@ import { siteConfig } from "@/lib/siteConfig";
 export const metadata = {
   title: "Giới thiệu",
   description: `Giới thiệu về ${siteConfig.fullName}.`,
+  alternates: { canonical: "/about" },
 };
 
 const values = [
@@ -25,7 +26,9 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-5xl px-5 py-16">
       <p className="plaque-label mb-3">Giới thiệu</p>
-      <h1 className="mb-5 max-w-3xl text-3xl">{siteConfig.fullName}</h1>
+      <h1 className="mb-5 max-w-3xl text-3xl">
+        YVC – CLB Văn nghệ YP1
+      </h1>
       <p className="mb-10 max-w-3xl text-muted">{siteConfig.description}</p>
 
       <div className="grid gap-5 md:grid-cols-3">
@@ -43,7 +46,8 @@ export default function AboutPage() {
           Một phòng trưng bày cho hành trình của CLB
         </h2>
         <p className="max-w-3xl text-sm leading-6 text-muted">
-          YVC Gallery được xây dựng như nơi tổng hợp album, sự kiện, tin tức, hồ
+          YVC là tên gọi của {siteConfig.fullName}. YVC Gallery được xây dựng như
+          nơi tổng hợp album, sự kiện, tin tức, hồ
           sơ thành viên và tuyển thành viên. Khi CLB có thêm nội dung chính thức
           về lịch sử, ban chủ nhiệm hoặc thành tích, phần giới thiệu này có thể
           mở rộng mà không ảnh hưởng tới các khu vực còn lại của website.

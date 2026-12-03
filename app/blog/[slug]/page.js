@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { absoluteUrl, siteConfig } from "@/lib/siteConfig";
 import ZoomableImage from "@/components/ZoomableImage";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export async function generateMetadata({ params }) {
   const post = await prisma.post.findUnique({ where: { slug: params.slug } });

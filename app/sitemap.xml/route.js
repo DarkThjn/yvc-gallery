@@ -13,7 +13,6 @@ const staticRoutes = [
 ];
 
 export async function GET() {
-  const now = new Date();
   const [albums, events, posts, members] = await Promise.all([
     prisma.album.findMany({
       select: { slug: true, createdAt: true },
@@ -33,7 +32,7 @@ export async function GET() {
       where: {
         OR: [{ isActive: true, isAlumni: false }, { isAlumni: true }],
       },
-      select: { id: true, updatedAt: true },
+      select: { id: true, updatedAt: true, bio: true },
       orderBy: { updatedAt: "desc" },
     }),
   ]);
@@ -41,7 +40,6 @@ export async function GET() {
   const urls = [
     ...staticRoutes.map((route) => ({
       url: absoluteUrl(route.path),
-      lastModified: now,
       changeFrequency: route.changeFrequency,
       priority: route.priority,
     })),
@@ -63,7 +61,7 @@ export async function GET() {
       changeFrequency: "monthly",
       priority: 0.6,
     })),
-    ...members.map((member) => ({
+    ...members.filter(hasIndexableMemberBio).map((member) => ({
       url: absoluteUrl(`/members/${member.id}`),
       lastModified: member.updatedAt,
       changeFrequency: "monthly",
@@ -84,11 +82,14 @@ ${urls.map(renderUrl).join("\n")}
   });
 }
 
+function hasIndexableMemberBio(member) {
+  return (member.bio?.trim().length || 0) >= 80;
+}
+
 function renderUrl(entry) {
   return `  <url>
     <loc>${escapeXml(entry.url)}</loc>
-    <lastmod>${entry.lastModified.toISOString()}</lastmod>
-    <changefreq>${entry.changeFrequency}</changefreq>
+${entry.lastModified ? `    <lastmod>${entry.lastModified.toISOString()}</lastmod>\n` : ""}    <changefreq>${entry.changeFrequency}</changefreq>
     <priority>${entry.priority.toFixed(2)}</priority>
   </url>`;
 }

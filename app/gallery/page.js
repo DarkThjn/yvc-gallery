@@ -2,8 +2,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 
-export const metadata = { title: "Phòng trưng bày" };
-export const dynamic = "force-dynamic";
+export const metadata = {
+  title: "Phòng trưng bày",
+  alternates: { canonical: "/gallery" },
+};
+export const revalidate = 300;
 
 export default async function GalleryPage() {
   const albums = await prisma.album.findMany({

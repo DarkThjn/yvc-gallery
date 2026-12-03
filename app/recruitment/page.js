@@ -1,8 +1,11 @@
 import { prisma } from "@/lib/prisma";
 import RecruitmentForm from "@/components/RecruitmentForm";
 
-export const metadata = { title: "Tuyển thành viên" };
-export const dynamic = "force-dynamic";
+export const metadata = {
+  title: "Tuyển thành viên",
+  alternates: { canonical: "/recruitment" },
+};
+export const revalidate = 300;
 
 export default async function RecruitmentPage() {
   const settings = await prisma.recruitmentSettings.findUnique({

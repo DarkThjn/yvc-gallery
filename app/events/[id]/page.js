@@ -5,7 +5,7 @@ import { absoluteUrl, siteConfig } from "@/lib/siteConfig";
 import ZoomableImage from "@/components/ZoomableImage";
 import { formatVietnamDateTime } from "@/lib/vietnamTime";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export async function generateMetadata({ params }) {
   const event = await prisma.event.findUnique({ where: { slug: params.id } });

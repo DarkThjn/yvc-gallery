@@ -2,8 +2,11 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { formatVietnamDateTime } from "@/lib/vietnamTime";
 
-export const metadata = { title: "Sự kiện" };
-export const dynamic = "force-dynamic";
+export const metadata = {
+  title: "Sự kiện",
+  alternates: { canonical: "/events" },
+};
+export const revalidate = 300;
 
 export default async function EventsPage() {
   const events = await prisma.event.findMany({
