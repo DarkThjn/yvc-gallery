@@ -54,7 +54,7 @@ export default function Navbar() {
           >
             <Image
               src="/logo-yvc.png"
-              alt="YVC"
+              alt="Logo YVC - CLB Văn nghệ YP1"
               width={192}
               height={108}
               className="h-[72px] w-auto"
@@ -78,6 +78,7 @@ export default function Navbar() {
             ))}
           </nav>
         </div>
+        <ChristmasLights />
       </header>
 
       {menuOpen && (
@@ -133,5 +134,16 @@ export default function Navbar() {
         </div>
       )}
     </>
+  );
+}
+
+// Dây đèn treo dưới thanh điều hướng; CSS chỉ hiện trong mùa Giáng sinh.
+function ChristmasLights() {
+  return (
+    <div className="xmas-lights" aria-hidden="true">
+      {Array.from({ length: 44 }, (_, i) => (
+        <span key={i} className="xmas-bulb" />
+      ))}
+    </div>
   );
 }

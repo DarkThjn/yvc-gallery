@@ -4,6 +4,8 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
+import ChristmasSeason from "@/components/ChristmasSeason";
+import { seasonBootScript } from "@/lib/season";
 import { absoluteUrl, siteConfig } from "@/lib/siteConfig";
 
 const googleAnalyticsId = "G-0J086W0NWF";
@@ -30,8 +32,8 @@ const plexMono = IBM_Plex_Mono({
 export const metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.fullName} | ${siteConfig.name}`,
-    template: `%s | ${siteConfig.name}`,
+    default: `${siteConfig.seoName} | CLB Văn nghệ YP1`,
+    template: `%s | ${siteConfig.seoName}`,
   },
   description: siteConfig.description,
   keywords: siteConfig.keywords,
@@ -51,7 +53,7 @@ export const metadata = {
     locale: "vi_VN",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.fullName} | ${siteConfig.name}`,
+    title: `${siteConfig.seoName} | CLB Văn nghệ YP1`,
     description: siteConfig.description,
     images: [
       {
@@ -64,19 +66,56 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.fullName} | ${siteConfig.name}`,
+    title: `${siteConfig.seoName} | CLB Văn nghệ YP1`,
     description: siteConfig.description,
     images: [absoluteUrl("/og.png")],
   },
 };
 
 export default function RootLayout({ children }) {
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${siteConfig.url}/#organization`,
+        name: siteConfig.fullName,
+        alternateName: siteConfig.alternateNames,
+        url: siteConfig.url,
+        logo: absoluteUrl("/logo-yvc.png"),
+        foundingDate: siteConfig.since,
+        email: siteConfig.contact.email,
+        sameAs: [siteConfig.contact.facebookUrl],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteConfig.url}/#website`,
+        url: siteConfig.url,
+        name: siteConfig.seoName,
+        alternateName: siteConfig.alternateNames,
+        description: siteConfig.description,
+        inLanguage: "vi-VN",
+        publisher: { "@id": `${siteConfig.url}/#organization` },
+      },
+    ],
+  };
+
   return (
     <html
       lang="vi"
       className={`${fraunces.variable} ${inter.variable} ${plexMono.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: seasonBootScript }} />
+      </head>
       <body className="min-h-screen flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`}
           strategy="afterInteractive"
@@ -93,6 +132,7 @@ export default function RootLayout({ children }) {
         <main className="flex-1">{children}</main>
         <Footer />
         <ScrollReveal />
+        <ChristmasSeason />
       </body>
     </html>
   );

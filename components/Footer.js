@@ -14,7 +14,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-20 border-t border-border bg-surface/90 backdrop-blur">
+    <footer className="site-footer mt-20 border-t border-border bg-surface/90 backdrop-blur">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="max-w-md">
           <Link
@@ -24,7 +24,7 @@ export default function Footer() {
           >
             <Image
               src="/logo-yvc.png"
-              alt="YVC"
+              alt="Logo YVC - CLB Văn nghệ YP1"
               width={160}
               height={90}
               className="h-16 w-auto"
@@ -50,6 +50,9 @@ export default function Footer() {
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-5 text-sm text-muted md:flex-row md:items-center md:justify-between">
           <p>
             © {year} {siteConfig.fullName}.
+            <span className="xmas-only ml-2 text-gold">
+              🎄 Giáng sinh an lành & năm mới hạnh phúc!
+            </span>
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link

@@ -4,13 +4,14 @@ import { prisma } from "@/lib/prisma";
 import { getBirthdayBannerData } from "@/lib/birthday";
 import BirthdayBanner from "@/components/BirthdayBanner";
 import EventSlider from "@/components/EventSlider";
+import ChristmasGreeting from "@/components/ChristmasGreeting";
 
 const HOME_BACKDROP_URL = "/IMG_5574.webp";
 const VIETNAM_TIME_ZONE = "Asia/Ho_Chi_Minh";
 
-// Luôn tính lại banner sinh nhật theo ngày thực tế mỗi khi có người truy cập,
-// không dùng cache tĩnh cho trang này.
-export const dynamic = "force-dynamic";
+// Làm mới thường xuyên để dữ liệu sinh nhật/sự kiện vẫn đúng mà bot không phải
+// chờ truy vấn cơ sở dữ liệu ở mọi lượt crawl.
+export const revalidate = 300;
 
 export default async function HomePage() {
   const todayRange = getVietnamDayRange();
@@ -156,6 +157,7 @@ function Hero() {
           Website chính thức lưu giữ album, sự kiện, tin tức và những khoảnh khắc
           đáng nhớ của YVC – Câu lạc bộ Văn nghệ Yên Phong số 1.
         </p>
+        <ChristmasGreeting />
       </div>
     </section>
   );
