@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { getBirthdayBannerData } from "@/lib/birthday";
+import { effectiveThemeMode, resolveSeason } from "@/lib/season";
+import { readThemeMode } from "@/lib/siteSettings";
+import SeasonThemeSwitch from "@/components/admin/SeasonThemeSwitch";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +21,7 @@ export default async function AdminDashboard() {
     latestAlbum,
     latestPost,
     banner,
+    themeMode,
   ] = await Promise.all([
     prisma.member.count({ where: { isActive: true, isAlumni: false } }),
     prisma.member.count({ where: { isAlumni: true } }),
@@ -37,6 +41,7 @@ export default async function AdminDashboard() {
       select: { title: true, slug: true, publishedAt: true },
     }),
     getBirthdayBannerData(),
+    readThemeMode(),
   ]);
 
   return (
@@ -54,6 +59,14 @@ export default async function AdminDashboard() {
             + Thành viên
           </Link>
         </div>
+      </div>
+
+      <div className="mb-10">
+        <SeasonThemeSwitch
+          initialMode={themeMode}
+          initialActiveSeason={resolveSeason(effectiveThemeMode(themeMode))}
+          envOverride={process.env.NEXT_PUBLIC_SEASON || null}
+        />
       </div>
 
       <div className="mb-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

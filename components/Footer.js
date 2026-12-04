@@ -50,8 +50,11 @@ export default function Footer() {
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-5 text-sm text-muted md:flex-row md:items-center md:justify-between">
           <p>
             © {year} {siteConfig.fullName}.
-            <span className="xmas-only xmas-footer-note text-gold">
+            <span className="season-only season-only--christmas season-footer-note text-gold">
               🎄 Giáng sinh an lành & năm mới hạnh phúc!
+            </span>
+            <span className="season-only season-only--tet season-footer-note tet-footer-note">
+              🧧 Chúc mừng năm mới · An khang thịnh vượng!
             </span>
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">

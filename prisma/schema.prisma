@@ -102,3 +102,10 @@ model RecruitmentSettings {
   title       String  @default("Tuyển thành viên mới")
   description String? @db.Text
 }
+
+model SiteSettings {
+  id        String   @id @default("singleton")
+  // auto | christmas | tet | off
+  themeMode String   @default("auto")
+  updatedAt DateTime @default(now()) @updatedAt
+}

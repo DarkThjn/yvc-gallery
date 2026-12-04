@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { getBirthdayBannerData } from "@/lib/birthday";
 import BirthdayBanner from "@/components/BirthdayBanner";
 import EventSlider from "@/components/EventSlider";
-import ChristmasGreeting from "@/components/ChristmasGreeting";
+import SeasonalGreeting from "@/components/SeasonalGreeting";
 
 const HOME_BACKDROP_URL = "/IMG_5574.webp";
 const VIETNAM_TIME_ZONE = "Asia/Ho_Chi_Minh";
@@ -157,7 +157,7 @@ function Hero() {
           Website chính thức lưu giữ album, sự kiện, tin tức và những khoảnh khắc
           đáng nhớ của YVC – Câu lạc bộ Văn nghệ Yên Phong số 1.
         </p>
-        <ChristmasGreeting />
+        <SeasonalGreeting />
       </div>
     </section>
   );

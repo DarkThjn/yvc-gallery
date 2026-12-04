@@ -11,6 +11,16 @@ const links = siteConfig.navigation;
 export default function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    function onScroll() {
+      setScrolled(window.scrollY > 24);
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -30,7 +40,9 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-border bg-ink/95 backdrop-blur">
+      <header
+        data-scrolled={scrolled}
+        className="sticky top-0 z-40 border-b border-border bg-ink/95 backdrop-blur">
         <div className="relative mx-auto flex h-24 max-w-6xl items-center justify-between px-5">
           <button
             type="button"
@@ -79,6 +91,7 @@ export default function Navbar() {
           </nav>
         </div>
         <ChristmasLights />
+        <TetLanterns />
       </header>
 
       {menuOpen && (
@@ -143,6 +156,19 @@ function ChristmasLights() {
     <div className="xmas-lights" aria-hidden="true">
       {Array.from({ length: 44 }, (_, i) => (
         <span key={i} className="xmas-bulb" />
+      ))}
+    </div>
+  );
+}
+
+// Lồng đèn đỏ treo dưới thanh điều hướng; CSS chỉ hiện trong dịp Tết.
+function TetLanterns() {
+  return (
+    <div className="tet-lanterns" aria-hidden="true">
+      {Array.from({ length: 12 }, (_, i) => (
+        <span key={i} className="tet-lantern">
+          <span className="tet-lantern-body" />
+        </span>
       ))}
     </div>
   );

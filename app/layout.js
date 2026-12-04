@@ -4,8 +4,9 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
-import ChristmasSeason from "@/components/ChristmasSeason";
+import SeasonalEffects from "@/components/SeasonalEffects";
 import { seasonBootScript } from "@/lib/season";
+import { getCachedThemeMode } from "@/lib/siteSettings";
 import { absoluteUrl, siteConfig } from "@/lib/siteConfig";
 
 const googleAnalyticsId = "G-0J086W0NWF";
@@ -72,7 +73,9 @@ export const metadata = {
   },
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const themeMode = await getCachedThemeMode();
+
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -107,7 +110,9 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: seasonBootScript }} />
+        <script
+          dangerouslySetInnerHTML={{ __html: seasonBootScript(themeMode) }}
+        />
       </head>
       <body className="min-h-screen flex flex-col">
         <script
@@ -132,7 +137,7 @@ export default function RootLayout({ children }) {
         <main className="flex-1">{children}</main>
         <Footer />
         <ScrollReveal />
-        <ChristmasSeason />
+        <SeasonalEffects />
       </body>
     </html>
   );
