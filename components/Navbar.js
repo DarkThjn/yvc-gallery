@@ -10,6 +10,8 @@ const links = siteConfig.navigation;
 
 export default function Navbar() {
   const pathname = usePathname();
+  // Trang quản trị có thanh điều hướng riêng ngay dưới, nên không treo đồ trang trí theo mùa.
+  const showSeasonalDecor = !pathname?.startsWith("/admin");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -90,8 +92,12 @@ export default function Navbar() {
             ))}
           </nav>
         </div>
-        <ChristmasLights />
-        <TetLanterns />
+        {showSeasonalDecor && (
+          <>
+            <ChristmasLights />
+            <TetLanterns />
+          </>
+        )}
       </header>
 
       {menuOpen && (
